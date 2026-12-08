@@ -3,7 +3,7 @@ SetFactory("OpenCASCADE");
 Mesh.MeshSizeFactor = 0.25;
 
 // mesh target size
-h = 4e-3;
+h = 1e-3;
 // unit cell length
 uc_d = 1e-2;
 // rod radius
