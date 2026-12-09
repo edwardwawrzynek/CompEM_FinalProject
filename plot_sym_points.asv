@@ -1,0 +1,45 @@
+% plot dispersion along points of high symmetry (Gamma, X, M) for Brillouin
+% zone of square lattice
+function plot_sym_points(prob, n_bands, band_colors)
+    % kd spacing
+    Nstep = 10;
+    k_axis = linspace(0, 1, Nstep*3);
+    beta_d = zeros(n_bands, Nstep*3);
+    % gamma to x
+    theta1 = linspace(0, pi, Nstep);
+    for i=1:numel(theta1)
+        prob = prob.setPhase(theta1(i), 0.0);
+        prob = prob.assemble();
+        beta = prob.solveEig(n_bands);
+        beta_d(:, i) = beta * prob.geo_d;
+    end
+    % x to m
+    theta2 = linspace(0, pi, Nstep);
+    for i=1:numel(theta2)
+        prob = prob.setPhase(pi, theta2(i));
+        prob = prob.assemble();
+        beta = prob.solveEig(n_bands);
+        beta_d(:, i+Nstep) = beta * prob.geo_d;
+    end
+    % m to gamma
+    theta = linspace(pi, 0, Nstep+1);
+    theta = theta(2:end);
+    for i=1:numel(theta)
+        prob = prob.setPhase(theta(i), theta(i));
+        prob = prob.assemble();
+        beta = prob.solveEig(n_bands);
+        beta_d(:, i+2*Nstep) = beta * prob.geo_d;
+    end
+
+   for n=1:n_bands
+       plot(k_axis, beta_d(n, :), Color=band_colors(n), LineWidth=1.5);
+       hold on;
+   end
+
+    ylim([0 max(max(real(beta_d)))]);
+
+    plot([0.3, 0.3], [1, 100], "k--", Display)
+
+   xlabel("k");
+   ylabel("\beta d");
+end

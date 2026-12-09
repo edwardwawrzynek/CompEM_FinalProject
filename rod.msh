@@ -1,13 +1,13 @@
 SetFactory("OpenCASCADE");
 
-Mesh.MeshSizeFactor = 0.25;
+Mesh.MeshSizeFactor = 0.2;
 
 // mesh target size
-h = 1e-3;
+h = 1.5e-2;
 // unit cell length
-uc_d = 1e-2;
+uc_d = 5e-2;
 // rod radius
-rod_r = 2.5e-3;
+rod_r = 1.5e-2;
 
 // construct points of unit cell
 Point(1) = {0, 0, 0, h};

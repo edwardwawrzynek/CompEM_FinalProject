@@ -312,8 +312,6 @@ classdef PeriodicFEMProblem
                 abc = obj.elemABC(e);
                 alpha_e = obj.alphaElem(e);
 
-                assert(alpha_e == 1);
-
                 for l = 1:length(node_indices)
                     for k = 1:length(node_indices)
                         % get corresponding node indices
