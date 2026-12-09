@@ -1,0 +1,12 @@
+$begin 'CacheDataVersion'
+	DataVersion=5
+$end 'CacheDataVersion'
+$begin 'VariableValues'
+	cell_x='5cm'
+	cell_y='5cm'
+	height='5cm'
+	z_cell='height'
+	cell_z='5cm'
+	phi_x='0deg'
+	phi_y='0deg'
+$end 'VariableValues'
