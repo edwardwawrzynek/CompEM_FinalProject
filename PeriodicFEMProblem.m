@@ -47,6 +47,30 @@ classdef PeriodicFEMProblem
             obj.mesh.Elements = msh.TRIANGLES(:, 1:3).';
         end
 
+        % import the rod mesh from gmsh
+        function obj = rodVeinMesh(obj, a, d)
+            % import the rod mesh from gmsh
+            rod_vein;
+
+            obj.geo_a = a;
+            obj.geo_d = d;
+
+            obj.mesh.Nodes = msh.POS(:, 1:2).';
+            obj.mesh.Elements = msh.TRIANGLES(:, 1:3).';
+        end
+
+        % import the rod mesh from gmsh
+        function obj = pecRodMesh(obj, a, d)
+            % import the rod mesh from gmsh
+            pec_rod;
+
+            obj.geo_a = a;
+            obj.geo_d = d;
+
+            obj.mesh.Nodes = msh.POS(:, 1:2).';
+            obj.mesh.Elements = msh.TRIANGLES(:, 1:3).';
+        end
+
         % plot the mesh
         % if doLabels is true the elements and nodes are labeled by index
         function plotMesh(obj, doLabels)
@@ -109,7 +133,7 @@ classdef PeriodicFEMProblem
                 return;
             end
             
-            if (obj.mesh.Nodes(1, di)^2 + obj.mesh.Nodes(2, di)^2) == obj.geo_a^2
+            if abs((obj.mesh.Nodes(1, di)-obj.geo_d/2)^2 + (obj.mesh.Nodes(2, di)-obj.geo_d/2)^2 - obj.geo_a^2) < 1e-4
                 d = true;
             end
         end
@@ -165,19 +189,17 @@ classdef PeriodicFEMProblem
 
 
             for di=1:size(obj.mesh.Nodes, 2)
-                if obj.isDirichlet(di)
-                    assert(false);
-                    continue;
-                end
-                s1 = obj.isSecondary1(di);
-                s2 = obj.isSecondary2(di);
-                if s1
-                    obj.secondary1Map(di) = s1;
-                elseif s2
-                    obj.secondary2Map(di) = s2;
-                else
-                    obj.numDOF = obj.numDOF + 1;
-                    obj.nodeDOF(di) = obj.numDOF;
+                if ~obj.isDirichlet(di)
+                    s1 = obj.isSecondary1(di);
+                    s2 = obj.isSecondary2(di);
+                    if s1
+                        obj.secondary1Map(di) = s1;
+                    elseif s2
+                        obj.secondary2Map(di) = s2;
+                    else
+                        obj.numDOF = obj.numDOF + 1;
+                        obj.nodeDOF(di) = obj.numDOF;
+                    end
                 end
             end
         end
@@ -242,7 +264,7 @@ classdef PeriodicFEMProblem
                         alpha_e(k) = obj.alpha(centroidX, centroidY);
                     else
                         % radial alpha
-                        centroid_rho = sqrt(centroidX^2 + centroidY^2);
+                        centroid_rho = sqrt((centroidX-obj.geo_d/2)^2 + (centroidY-obj.geo_d/2)^2);
                         alpha_e(k) = obj.alpha(centroid_rho);
                     end
                 end
@@ -285,7 +307,7 @@ classdef PeriodicFEMProblem
                         beta_e(k) = obj.beta(centroidX, centroidY);
                     else
                         % radial beta
-                        centroid_rho = sqrt(centroidX^2 + centroidY^2);
+                        centroid_rho = sqrt((centroidX-obj.geo_d/2)^2 + (centroidY-obj.geo_d/2)^2);
                         beta_e(k) = obj.beta(centroid_rho);
                     end
                 end
@@ -389,6 +411,27 @@ classdef PeriodicFEMProblem
             [D, lambda, flag] = eigs(obj.Kalpha, obj.Kbeta, n, 'smallestabs');
             lambda = sqrt(lambda);
             lambda = diag(lambda);
+        end
+
+        % solve for the smallest n eigenvalues and eigenvectors of the problem
+        % returns the eignevalue \beta (wavenumber in free space)
+        function [lambda, D] = solveEigmodes(obj, n)
+            [D, lambda, flag] = eigs(obj.Kalpha, obj.Kbeta, n, 'smallestabs');
+            lambda = sqrt(lambda);
+            lambda = diag(lambda);
+        end
+
+        % convert an eigenmode of unknowns to eigenmode on all nodes
+        function node_phi = modeToNodes(obj, phi)
+            node_phi = zeros(1, size(obj.mesh.Nodes, 2));
+
+            for n=1:size(obj.mesh.Nodes, 2)
+                [ui, coef] = obj.mapNodeToUnkown(n, true);
+                % if not dirichlet, populate value
+                if ui ~= 0
+                    node_phi(n) = phi(ui) * coef;
+                end
+            end
         end
     end
 end

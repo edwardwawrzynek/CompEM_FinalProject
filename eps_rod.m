@@ -20,6 +20,23 @@ te_prob = PeriodicFEMProblem(alpha, beta);
 te_prob = te_prob.rodMesh(geo_a, geo_d);
 te_prob = te_prob.constructDOFs();
 
+%% plot eigenmodes
+fig = figure;
+fig.Units = 'inches';
+fig.Position = [1, 1, 5.5, 4.5]; % [left, bottom, width, height]
+plot_modes(tm_prob, "Re(E_z)");
+
+exportgraphics(gcf, "tm_modes.png", Resolution=500);
+exportgraphics(gcf, "tm_modes.pdf");
+
+fig = figure;
+fig.Units = 'inches';
+fig.Position = [1, 1, 5.5, 4.5]; % [left, bottom, width, height]
+plot_modes(te_prob, "Re(H_z)");
+
+exportgraphics(gcf, "te_modes.png", Resolution=500);
+exportgraphics(gcf, "te_modes.pdf");
+
 %%
 % plot dispersion at symmetry points
 fig = figure;
@@ -31,27 +48,32 @@ nexttile;
 plot_sym_points(tm_prob, 3, "black", "TM");
 plot_sym_points(te_prob, 3, "red", "TE");
 
+exportgraphics(gcf, "rod_sym.png", Resolution=500);
 exportgraphics(gcf, "rod_sym.pdf");
 
 %%
 % plot full dispersion surface
 fig = figure;
 fig.Units = 'inches';
-fig.Position = [1, 1, 2.3866, 3]; % [left, bottom, width, height]
+fig.Position = [1, 1, 3.2, 3]; % [left, bottom, width, height]
 t = tiledlayout(1, 1, 'Padding', 'tight', 'TileSpacing', 'tight');
 nexttile;
 
 plot_dispersion_surface(tm_prob, 2);
+view(-45, 8.6);
 
+exportgraphics(gcf, "rod_tm.png", Resolution=500);
 exportgraphics(gcf, "rod_tm.pdf");
 %%
 % plot full dispersion surface
 fig = figure;
 fig.Units = 'inches';
-fig.Position = [1, 1, 2.3866, 3]; % [left, bottom, width, height]
+fig.Position = [1, 1, 3.2, 3]; % [left, bottom, width, height]
 t = tiledlayout(1, 1, 'Padding', 'tight', 'TileSpacing', 'tight');
 
 plot_dispersion_surface(te_prob, 2);
+view(-45, 8.6);
 
+exportgraphics(gcf, "rod_te.png", Resolution=500);
 exportgraphics(gcf, "rod_te.pdf");
 
