@@ -1,5 +1,5 @@
 function plot_modes(tm_prob, label)
-    n_modes = 3;
+    n_modes = 5;
     t = tiledlayout(n_modes, 3);
 
     for k = 1:3
@@ -31,7 +31,8 @@ function plot_modes(tm_prob, label)
             hold on;
             shading interp;
             view(0, 90);
-            colormap(redblue);
+            cmap = customcolormap([0 .25 .5 .75 1], {'#9d0142','#f66e45','#ffffbb','#65c0ae','#5e4f9f'});
+            colormap(cmap);
             clim([-1, 1]);
             xlim([0, tm_prob.geo_d]);
             ylim([0, tm_prob.geo_d]);
@@ -60,6 +61,6 @@ function plot_modes(tm_prob, label)
 
     cb = colorbar;
     cb.Label.String = label;
-    cb.Layout.Tile = "east";
+    cb.Layout.Tile = "south";
     
 end

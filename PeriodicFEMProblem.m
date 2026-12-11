@@ -71,6 +71,33 @@ classdef PeriodicFEMProblem
             obj.mesh.Elements = msh.TRIANGLES(:, 1:3).';
         end
 
+        % import the bragg stack mesh from gmsh
+        function obj = braggMesh(obj, a, d, n)
+            if nargin < 4
+                n = 0;
+            end
+            % import the rod mesh from gmsh
+            if n == 0
+                bragg_stack_0;
+            elseif n == 1
+                bragg_stack_1;
+            elseif n == 2
+                bragg_stack_2;
+            elseif n == 3
+                bragg_stack_3;
+            elseif n == 4
+                bragg_stack_4;
+            elseif n == 5
+                bragg_stack_5;
+            end
+
+            obj.geo_a = a;
+            obj.geo_d = d;
+
+            obj.mesh.Nodes = msh.POS(:, 1:2).';
+            obj.mesh.Elements = msh.TRIANGLES(:, 1:3).';
+        end
+
         % plot the mesh
         % if doLabels is true the elements and nodes are labeled by index
         function plotMesh(obj, doLabels)

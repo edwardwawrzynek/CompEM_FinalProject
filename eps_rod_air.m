@@ -23,7 +23,7 @@ te_prob = te_prob.constructDOFs();
 %% plot eigenmodes
 fig = figure;
 fig.Units = 'inches';
-fig.Position = [1, 1, 5.5, 4.5]; % [left, bottom, width, height]
+fig.Position = [1, 1, 5.5, 8]; % [left, bottom, width, height]
 plot_modes(tm_prob, "Re(E_z)");
 
 exportgraphics(gcf, "tm_modes_air.png", Resolution=500);
@@ -31,7 +31,7 @@ exportgraphics(gcf, "tm_modes_air.pdf");
 
 fig = figure;
 fig.Units = 'inches';
-fig.Position = [1, 1, 5.5, 4.5]; % [left, bottom, width, height]
+fig.Position = [1, 1, 5.5, 8]; % [left, bottom, width, height]
 plot_modes(te_prob, "Re(H_z)");
 
 exportgraphics(gcf, "te_modes_air.png", Resolution=500);
